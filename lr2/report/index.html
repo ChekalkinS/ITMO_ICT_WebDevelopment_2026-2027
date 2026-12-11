@@ -1083,6 +1083,7 @@
 <p>Шаблоны находятся в <code>hotels/jinja2/hotels/</code>. Для общего оформления используется <code>base.html</code>: в нём размещены меню, сообщения, Bootstrap и подключение CSS. Остальные страницы расширяют базовый шаблон. Повторяющиеся карточки, поля форм и элементы пагинации вынесены в отдельные включаемые шаблоны. Jinja2 не предоставляет встроенные теги <code>{% url %}</code> и <code>{% static %}</code>, поэтому <code>hotel_list/jinja2.py</code> добавляет глобальные функции <code>url</code>, <code>static</code>, <code>get_messages</code>, <code>page_url</code>, <code>localtime</code> и <code>localdate</code>.</p>
 <h2 id="_4">Модель данных</h2>
 <p>Первичный ключ каждой модели создаётся Django автоматически. Внешние ключи задают связи между таблицами и правила поведения при удалении.</p>
+<p><img alt="Модель базы данных" src="../img/db.png" /></p>
 <table>
 <thead>
 <tr>
