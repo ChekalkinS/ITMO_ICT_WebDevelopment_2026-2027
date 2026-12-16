@@ -1,0 +1,2143 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr2/report/">
+      
+      
+        <link rel="next" href="../../leetcode/leetcode/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Модель базы данных - Веб-программирование. Чекалкин Семён. K3342</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no-3" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-header__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Чекалкин Семён. K3342
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Модель базы данных
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-nav__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Чекалкин Семён. K3342
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель базы данных
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель базы данных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение и границы системы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Термины и допущения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сценарии работы с данными
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Состав сущностей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Состав сущностей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авиаперевозчики и парк самолётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аэропорты, маршруты и рейсы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работники, экипажи и допуски
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Описание таблиц и полей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Описание таблиц и полей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-airline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авиаперевозчик - airline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-aircraft_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель самолёта - aircraft_model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-aircraft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Борт - aircraft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-airport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аэропорт - airport
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Маршрут - route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рейс - flight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-transit_stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Транзитная посадка - transit_stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работник - employee
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-employment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Трудоустройство - employment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-crew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Экипаж - crew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-crew_membership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Членство в экипаже - crew_membership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-flight_crew_assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение члена экипажа на рейс - flight_crew_assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Описание связей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Бизнес-правила и ограничения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Покрытие запросов и отчёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../leetcode/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение и границы системы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Термины и допущения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сценарии работы с данными
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Состав сущностей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Состав сущностей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авиаперевозчики и парк самолётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аэропорты, маршруты и рейсы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работники, экипажи и допуски
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Описание таблиц и полей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Описание таблиц и полей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-airline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авиаперевозчик - airline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-aircraft_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель самолёта - aircraft_model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-aircraft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Борт - aircraft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-airport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аэропорт - airport
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Маршрут - route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рейс - flight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-transit_stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Транзитная посадка - transit_stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Работник - employee
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-employment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Трудоустройство - employment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-crew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Экипаж - crew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-crew_membership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Членство в экипаже - crew_membership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-flight_crew_assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение члена экипажа на рейс - flight_crew_assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Описание связей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Бизнес-правила и ограничения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Покрытие запросов и отчёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no-3">Модель базы данных для лабораторной работы № 3</h1>
+<p><strong>Вариант 14 - Аэропорт.</strong></p>
+<h2 id="1">1. Назначение и границы системы</h2>
+<p>Система предназначена для администрации аэропорта, которым владеет компания-авиаперевозчик. Она позволяет вести учёт рейсов, бортов и работников компании-владельца и сторонних авиаперевозчиков. На основе модели будет реализован веб-сервис на Django и Django REST Framework с PostgreSQL и Djoser.</p>
+<p>Модель должна поддерживать следующие задачи:</p>
+<ul>
+<li>Вести учёт авиаперевозчиков и принадлежащих им бортов, включая модель самолёта, вместимость, скорость полёта и состояние ремонта.</li>
+<li>Регистрировать маршруты и рейсы с датами и временем вылета и прилёта, расстоянием до пункта назначения, назначенным бортом, последовательностью транзитных посадок и количеством проданных билетов.</li>
+<li>Хранить сведения о работниках обеих категорий компаний. Для каждого работника нужны ФИО, возраст, образование, стаж и паспортные данные. Администрация должна иметь возможность оформить приём и увольнение работников своей компании.</li>
+<li>Формировать экипажи, назначать их на рейсы и учитывать допуск каждого члена экипажа к конкретному рейсу.</li>
+<li>Получать сведения о частоте использования моделей самолётов на маршруте, заполненности рейсов, свободных местах, количестве бортов в ремонте и численности работников авиаперевозчика.</li>
+<li>Формировать отчёт о парке компании-владельца с характеристикой каждой представленной модели, числом её бортов и общим числом бортов компании.</li>
+</ul>
+<p>Заполненность рейсов и наличие свободных мест определяются по числу проданных билетов. Для этих расчётов достаточно итогового числа по рейсу.</p>
+<h2 id="2">2. Термины и допущения</h2>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение в модели</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Маршрут</td>
+<td>Направление между пунктом вылета и пунктом назначения. Обратное направление считается другим маршрутом. Транзитные посадки описывают конкретный рейс и не меняют его маршрут.</td>
+</tr>
+<tr>
+<td>Рейс</td>
+<td>Конкретное выполнение маршрута с датами и временем вылета и прилёта и назначенным бортом. Один номер может использоваться для нескольких вылетов. Для запросов выбирается конкретный рейс.</td>
+</tr>
+<tr>
+<td>Самолёт (борт)</td>
+<td>Конкретное воздушное судно со своим бортовым номером, вместимостью и компанией-владельцем.</td>
+</tr>
+<tr>
+<td>Модель самолёта</td>
+<td>Обозначение модели, общей для нескольких бортов, например Airbus A320. В рамках лабораторной работы по этому признаку выполняется группировка, которую задание называет группировкой по маркам.</td>
+</tr>
+<tr>
+<td>Компания-владелец аэропорта</td>
+<td>Авиаперевозчик, от имени которого работает администрация аэропорта. В рамках системы такая компания одна.</td>
+</tr>
+<tr>
+<td>Сторонний авиаперевозчик</td>
+<td>Другая авиакомпания, сведения о бортах и работниках которой учитываются в системе.</td>
+</tr>
+<tr>
+<td>Экипаж</td>
+<td>Группа работников с назначенными ролями. В составе предусмотрены командир, второй пилот, штурман и бортпроводники. Один экипаж может обслуживать разные рейсы на разных бортах.</td>
+</tr>
+<tr>
+<td>Назначение члена экипажа на рейс</td>
+<td>Участие конкретного работника в конкретном рейсе в определённой роли. Допуск фиксируется отдельно для каждого такого назначения. Он может различаться у членов одного экипажа и у одного работника на разных рейсах.</td>
+</tr>
+</tbody>
+</table>
+<p>В модели приняты следующие допущения:</p>
+<ul>
+<li>Расстояние хранится для каждого рейса и включает путь через транзитные аэропорты.</li>
+<li>Запросы по рейсам учитывают все зарегистрированные рейсы. Для определения конкретного вылета используется идентификатор рейса.</li>
+<li>Маршрут включается в результат поиска по заполненности, если хотя бы один его рейс заполнен строго ниже заданного порога.</li>
+<li>Для борта хранится текущее состояние ремонта. При расчёте заполненности и числа свободных мест используется текущая вместимость назначенного борта. Если вместимость изменится, рассчитанные показатели прошлых рейсов также изменятся.</li>
+<li>Паспортные данные работника включают страну выдачи, номер и серию при её наличии.</li>
+<li>Характеристика модели самолёта в отчёте включает производителя, обозначение модели и её текстовое описание.</li>
+</ul>
+<h2 id="3">3. Сценарии работы с данными</h2>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Действие и результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Учёт авиаперевозчиков и бортов</td>
+<td>Администратор регистрирует авиаперевозчика, указывает компанию-владельца аэропорта и добавляет борта. Для каждого борта он указывает модель, вместимость, скорость и принадлежность авиаперевозчику. При необходимости меняет отметку о ремонте.</td>
+</tr>
+<tr>
+<td>Создание маршрута и рейса</td>
+<td>Администратор выбирает или задаёт направление между двумя пунктами. Для конкретного рейса указывает номер, расстояние до пункта назначения, даты и время вылета и прилёта, назначает борт и указывает число проданных билетов.</td>
+</tr>
+<tr>
+<td>Ведение транзитных посадок</td>
+<td>При необходимости администратор добавляет к рейсу одну или несколько посадок в порядке следования. Для каждой указывает пункт, дату и время посадки, дату и время вылета из этого пункта. У прямого рейса транзитных посадок нет.</td>
+</tr>
+<tr>
+<td>Назначение экипажа и учёт допусков</td>
+<td>Администратор формирует экипаж из работников, указывает их роли и назначает экипаж на рейс. Для каждого участника фиксирует допуск к этому рейсу.</td>
+</tr>
+<tr>
+<td>Учёт работников</td>
+<td>Администратор вносит данные работников компании-владельца и сторонних перевозчиков. Для работников компании-владельца он оформляет приём и увольнение. Увольнение завершает трудоустройство, сохраняя информацию о ранее обслуженных рейсах.</td>
+</tr>
+<tr>
+<td>Поиск наиболее частой модели на маршруте</td>
+<td>Администратор выбирает маршрут. Система подсчитывает рейсы по моделям назначенных бортов и возвращает модель с наибольшим количеством рейсов. При равенстве возвращаются все модели с максимальным результатом.</td>
+</tr>
+<tr>
+<td>Поиск маршрутов с низкой заполненностью</td>
+<td>Администратор задаёт порог в процентах. Для каждого рейса система рассчитывает долю проданных билетов от числа мест. Возвращаются маршруты, у которых хотя бы один рейс имеет заполненность строго ниже порога.</td>
+</tr>
+<tr>
+<td>Проверка наличия свободных мест</td>
+<td>Администратор выбирает конкретный рейс. Система вычитает число проданных билетов из вместимости назначенного борта и сообщает, есть ли свободные места и сколько их.</td>
+</tr>
+<tr>
+<td>Подсчёт бортов в ремонте</td>
+<td>Система подсчитывает борта, которые в текущий момент отмечены как находящиеся в ремонте.</td>
+</tr>
+<tr>
+<td>Подсчёт работников авиаперевозчика</td>
+<td>Администратор выбирает авиаперевозчика. Система подсчитывает работников с действующим трудоустройством в этой компании.</td>
+</tr>
+<tr>
+<td>Отчёт о парке компании-владельца</td>
+<td>Система выбирает борта компании-владельца аэропорта, группирует их по моделям и выводит характеристику каждой модели, число бортов по ней и общее количество бортов в парке.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. Состав сущностей</h2>
+<p>Модель включает 12 сущностей. <code>id</code> обозначает первичный ключ, а поля с суффиксом <code>_id</code> ссылаются на записи других сущностей. Логические имена сущностей приведены в таблицах ниже. Имена таблиц и типы PostgreSQL указаны в разделе 6.</p>
+<h3 id="_1">Авиаперевозчики и парк самолётов</h3>
+<table>
+<thead>
+<tr>
+<th>Сущность</th>
+<th>Идентификатор и связи</th>
+<th>Остальные поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Авиаперевозчик</strong> <code>Airline</code></td>
+<td><code>id</code></td>
+<td><code>name</code> - название<br><code>is_airport_owner</code> - признак компании-владельца аэропорта. В системе выделяется одна такая компания.</td>
+</tr>
+<tr>
+<td><strong>Модель самолёта</strong> <code>AircraftModel</code></td>
+<td><code>id</code></td>
+<td><code>manufacturer</code> - производитель<br><code>model_name</code> - обозначение модели<br><code>description</code> - характеристика модели для отчёта.</td>
+</tr>
+<tr>
+<td><strong>Борт</strong> <code>Aircraft</code></td>
+<td><code>id</code><br><code>airline_id</code> → авиаперевозчик, которому принадлежит борт<br><code>aircraft_model_id</code> → модель самолёта</td>
+<td><code>registration_number</code> - уникальный бортовой номер<br><code>seat_capacity</code> - число пассажирских мест<br><code>cruise_speed_kmh</code> - крейсерская скорость в км/ч, предлагаемая трактовка скорости полёта<br><code>is_under_repair</code> - находится ли борт в ремонте сейчас.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">Аэропорты, маршруты и рейсы</h3>
+<table>
+<thead>
+<tr>
+<th>Сущность</th>
+<th>Идентификатор и связи</th>
+<th>Остальные поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Аэропорт</strong> <code>Airport</code></td>
+<td><code>id</code></td>
+<td><code>name</code> - название аэропорта<br><code>city</code> - обслуживаемый город<br><code>country</code> - страна.</td>
+</tr>
+<tr>
+<td><strong>Маршрут</strong> <code>Route</code></td>
+<td><code>id</code><br><code>origin_airport_id</code> → аэропорт вылета<br><code>destination_airport_id</code> → аэропорт назначения</td>
+<td>Направление задаёт пара аэропортов. Предлагается одна запись на уникальную пару «откуда → куда».</td>
+</tr>
+<tr>
+<td><strong>Рейс</strong> <code>Flight</code></td>
+<td><code>id</code><br><code>route_id</code> → маршрут<br><code>aircraft_id</code> → назначенный борт<br><code>crew_id</code> → назначенный экипаж</td>
+<td><code>flight_number</code> - номер рейса, может повторяться для разных вылетов<br><code>distance_km</code> - расстояние рейса в км с учётом транзита<br><code>departure_at</code> - дата и время вылета из начального аэропорта<br><code>arrival_at</code> - дата и время прилёта в конечный аэропорт<br><code>tickets_sold</code> - число проданных билетов на рейс.</td>
+</tr>
+<tr>
+<td><strong>Транзитная посадка</strong> <code>TransitStop</code></td>
+<td><code>id</code><br><code>flight_id</code> → рейс<br><code>airport_id</code> → аэропорт транзитной посадки</td>
+<td><code>sequence_number</code> - позиция посадки в рейсе, начиная с 1<br><code>arrival_at</code> - дата и время посадки<br><code>departure_at</code> - дата и время вылета из транзитного аэропорта.</td>
+</tr>
+</tbody>
+</table>
+<p>У рейса может быть <strong>ноль, одна или несколько транзитных посадок</strong>. Пара <code>flight_id</code> и <code>sequence_number</code> уникальна. Для каждой остановки посадка предшествует вылету. Интервалы остановок идут в порядке следования и находятся между начальным вылетом и конечным прилётом.</p>
+<h3 id="_3">Работники, экипажи и допуски</h3>
+<table>
+<thead>
+<tr>
+<th>Сущность</th>
+<th>Идентификатор и связи</th>
+<th>Остальные поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Работник</strong> <code>Employee</code></td>
+<td><code>id</code></td>
+<td><code>last_name</code> - фамилия<br><code>first_name</code> - имя<br><code>patronymic</code> - отчество, если есть<br><code>birth_date</code> - дата рождения, по ней рассчитывается возраст<br><code>education</code> - сведения об образовании<br><code>work_experience_months</code> - общий трудовой стаж в полных месяцах<br><code>passport_country</code> - страна выдачи паспорта<br><code>passport_series</code> - серия, если предусмотрена форматом документа<br><code>passport_number</code> - номер паспорта.</td>
+</tr>
+<tr>
+<td><strong>Трудоустройство</strong> <code>Employment</code></td>
+<td><code>id</code><br><code>employee_id</code> → работник<br><code>airline_id</code> → работодатель</td>
+<td><code>hired_on</code> - дата приёма<br><code>ended_on</code> - дата увольнения, пустая для продолжающегося трудоустройства. При повторном приёме создаётся новая запись.</td>
+</tr>
+<tr>
+<td><strong>Экипаж</strong> <code>Crew</code></td>
+<td><code>id</code></td>
+<td><code>name</code> - рабочее название или обозначение экипажа.</td>
+</tr>
+<tr>
+<td><strong>Членство в экипаже</strong> <code>CrewMembership</code></td>
+<td><code>id</code><br><code>crew_id</code> → экипаж<br><code>employee_id</code> → работник</td>
+<td><code>role</code> - командир, второй пилот, штурман или бортпроводник. Сущность описывает текущий состав экипажа.</td>
+</tr>
+<tr>
+<td><strong>Назначение члена экипажа на рейс</strong> <code>FlightCrewAssignment</code></td>
+<td><code>id</code><br><code>flight_id</code> → рейс<br><code>employee_id</code> → работник</td>
+<td><code>role</code> - роль работника на конкретном рейсе<br><code>clearance_status</code> - статус допуска («ожидает решения», «допущен» или «не допущен»).</td>
+</tr>
+</tbody>
+</table>
+<p>При назначении экипажа на рейс его состав переносится в индивидуальные назначения. Пара <code>flight_id</code> и <code>employee_id</code> уникальна. Назначения сохраняют состав и роли, закреплённые за этим рейсом, при дальнейших изменениях экипажа. Численность компании считается по уникальным работникам с действующим на дату подсчёта трудоустройством.</p>
+<h2 id="5-er-">5. ER-диаграмма</h2>
+<p><img alt="ER-диаграмма аэропорта (PNG)" src="img/airport-er-diagram.png" /></p>
+<h2 id="6">6. Описание таблиц и полей</h2>
+<p>Во всех 12 таблицах <code>id</code> имеет тип <code>bigint</code>, служит первичным ключом и генерируется автоматически. Все поля обязательны, кроме явно отмеченных как допускающие <code>NULL</code>. Внешние ключи имеют тип <code>bigint</code>, целевые таблицы указаны в разделе 7. Значения <code>timestamptz</code> описывают моменты времени. Для отображения местного времени часовой пояс задаётся при представлении данных.</p>
+<h3 id="-airline">Авиаперевозчик - <code>airline</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>varchar(150)</code></td>
+<td>NOT NULL</td>
+<td>Название компании.</td>
+</tr>
+<tr>
+<td><code>is_airport_owner</code></td>
+<td><code>boolean</code></td>
+<td>NOT NULL; DEFAULT false; не более одного владельца - частичный уникальный индекс</td>
+<td>Признак компании-владельца. По умолчанию <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-aircraft_model">Модель самолёта - <code>aircraft_model</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>manufacturer</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL; UNIQUE (<code>manufacturer</code>, <code>model_name</code>)</td>
+<td>Производитель. Вместе с <code>model_name</code> образует уникальную пару.</td>
+</tr>
+<tr>
+<td><code>model_name</code></td>
+<td><code>varchar(80)</code></td>
+<td>NOT NULL; UNIQUE (<code>manufacturer</code>, <code>model_name</code>)</td>
+<td>Обозначение модели, например A320.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td>NOT NULL</td>
+<td>Характеристика модели для отчёта.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-aircraft">Борт - <code>aircraft</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>airline_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>airline.id</code>; NOT NULL</td>
+<td>Авиаперевозчик, которому принадлежит борт.</td>
+</tr>
+<tr>
+<td><code>aircraft_model_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>aircraft_model.id</code>; NOT NULL</td>
+<td>Модель самолёта.</td>
+</tr>
+<tr>
+<td><code>registration_number</code></td>
+<td><code>varchar(20)</code></td>
+<td>NOT NULL; UNIQUE</td>
+<td>Уникальный бортовой номер.</td>
+</tr>
+<tr>
+<td><code>seat_capacity</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL; &gt; 0</td>
+<td>Число пассажирских мест, больше нуля.</td>
+</tr>
+<tr>
+<td><code>cruise_speed_kmh</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL; &gt; 0</td>
+<td>Крейсерская скорость в км/ч, больше нуля.</td>
+</tr>
+<tr>
+<td><code>is_under_repair</code></td>
+<td><code>boolean</code></td>
+<td>NOT NULL; DEFAULT false</td>
+<td>Признак текущего ремонта. По умолчанию <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-airport">Аэропорт - <code>airport</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>varchar(150)</code></td>
+<td>NOT NULL</td>
+<td>Название аэропорта.</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td><code>varchar(120)</code></td>
+<td>NOT NULL</td>
+<td>Обслуживаемый город.</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL</td>
+<td>Страна расположения.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-route">Маршрут - <code>route</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>origin_airport_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>airport.id</code>; NOT NULL; UNIQUE (<code>origin_airport_id</code>, <code>destination_airport_id</code>); аэропорты различны</td>
+<td>Аэропорт вылета.</td>
+</tr>
+<tr>
+<td><code>destination_airport_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>airport.id</code>; NOT NULL; UNIQUE (<code>origin_airport_id</code>, <code>destination_airport_id</code>); аэропорты различны</td>
+<td>Аэропорт назначения. Отличается от аэропорта вылета. Пара аэропортов уникальна.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-flight">Рейс - <code>flight</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>route_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>route.id</code>; NOT NULL</td>
+<td>Маршрут рейса.</td>
+</tr>
+<tr>
+<td><code>aircraft_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>aircraft.id</code>; NOT NULL</td>
+<td>Назначенный борт.</td>
+</tr>
+<tr>
+<td><code>crew_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>crew.id</code>; NOT NULL</td>
+<td>Назначенный экипаж.</td>
+</tr>
+<tr>
+<td><code>flight_number</code></td>
+<td><code>varchar(16)</code></td>
+<td>NOT NULL</td>
+<td>Номер рейса. Может повторяться у разных вылетов.</td>
+</tr>
+<tr>
+<td><code>distance_km</code></td>
+<td><code>numeric(9,2)</code></td>
+<td>NOT NULL; &gt; 0</td>
+<td>Положительное расстояние до пункта назначения в км. В рабочем варианте учитывает транзит.</td>
+</tr>
+<tr>
+<td><code>departure_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL</td>
+<td>Дата и время начального вылета.</td>
+</tr>
+<tr>
+<td><code>arrival_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL; &gt; <code>departure_at</code></td>
+<td>Дата и время конечного прилёта, позже начального вылета.</td>
+</tr>
+<tr>
+<td><code>tickets_sold</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL; DEFAULT 0; ≥ 0; не больше вместимости борта - проверка приложением</td>
+<td>Число проданных билетов, от нуля до вместимости борта. По умолчанию <code>0</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-transit_stop">Транзитная посадка - <code>transit_stop</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>flight_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>flight.id</code>; NOT NULL; UNIQUE (<code>flight_id</code>, <code>sequence_number</code>)</td>
+<td>Рейс, к которому относится остановка.</td>
+</tr>
+<tr>
+<td><code>airport_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>airport.id</code>; NOT NULL</td>
+<td>Аэропорт транзитной посадки.</td>
+</tr>
+<tr>
+<td><code>sequence_number</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL; ≥ 1; UNIQUE (<code>flight_id</code>, <code>sequence_number</code>)</td>
+<td>Номер остановки, целое число от 1. Уникален внутри рейса.</td>
+</tr>
+<tr>
+<td><code>arrival_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL</td>
+<td>Дата и время транзитной посадки.</td>
+</tr>
+<tr>
+<td><code>departure_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL; &gt; <code>arrival_at</code></td>
+<td>Дата и время вылета из этого аэропорта, позже посадки.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-employee">Работник - <code>employee</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL</td>
+<td>Фамилия.</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL</td>
+<td>Имя.</td>
+</tr>
+<tr>
+<td><code>patronymic</code></td>
+<td><code>varchar(100)</code></td>
+<td>NULL</td>
+<td>Отчество, допускает <code>NULL</code>.</td>
+</tr>
+<tr>
+<td><code>birth_date</code></td>
+<td><code>date</code></td>
+<td>NOT NULL</td>
+<td>Дата рождения. Возраст рассчитывается на нужную дату.</td>
+</tr>
+<tr>
+<td><code>education</code></td>
+<td><code>text</code></td>
+<td>NOT NULL</td>
+<td>Сведения об образовании.</td>
+</tr>
+<tr>
+<td><code>work_experience_months</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL; ≥ 0</td>
+<td>Общий стаж в полных месяцах, неотрицательное число.</td>
+</tr>
+<tr>
+<td><code>passport_country</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL</td>
+<td>Страна выдачи паспорта.</td>
+</tr>
+<tr>
+<td><code>passport_series</code></td>
+<td><code>varchar(32)</code></td>
+<td>NULL</td>
+<td>Серия паспорта, допускает <code>NULL</code>.</td>
+</tr>
+<tr>
+<td><code>passport_number</code></td>
+<td><code>varchar(32)</code></td>
+<td>NOT NULL</td>
+<td>Номер паспорта. Текстовый тип сохраняет ведущие нули.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-employment">Трудоустройство - <code>employment</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>employee_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>employee.id</code>; NOT NULL</td>
+<td>Трудоустроенный работник.</td>
+</tr>
+<tr>
+<td><code>airline_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>airline.id</code>; NOT NULL</td>
+<td>Компания-работодатель.</td>
+</tr>
+<tr>
+<td><code>hired_on</code></td>
+<td><code>date</code></td>
+<td>NOT NULL</td>
+<td>Первый день работы.</td>
+</tr>
+<tr>
+<td><code>ended_on</code></td>
+<td><code>date</code></td>
+<td>NULL; ≥ <code>hired_on</code> при наличии</td>
+<td>Последний день работы, не раньше <code>hired_on</code>. Допускает <code>NULL</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-crew">Экипаж - <code>crew</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>varchar(100)</code></td>
+<td>NOT NULL</td>
+<td>Рабочее обозначение экипажа.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-crew_membership">Членство в экипаже - <code>crew_membership</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>crew_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>crew.id</code>; NOT NULL; UNIQUE (<code>crew_id</code>, <code>employee_id</code>)</td>
+<td>Экипаж, к которому относится работник.</td>
+</tr>
+<tr>
+<td><code>employee_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>employee.id</code>; NOT NULL; UNIQUE (<code>crew_id</code>, <code>employee_id</code>)</td>
+<td>Работник в составе экипажа. Пара <code>crew_id</code> и <code>employee_id</code> уникальна.</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>crew_role</code></td>
+<td>NOT NULL; допустимые значения перечисления</td>
+<td>Роль работника в текущем составе экипажа.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-flight_crew_assignment">Назначение члена экипажа на рейс - <code>flight_crew_assignment</code></h3>
+<table>
+<thead>
+<tr>
+<th>Название поля</th>
+<th>Тип PostgreSQL</th>
+<th>Ключи и ограничения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>bigint</code></td>
+<td>PK; NOT NULL; автоматическая генерация</td>
+<td>Идентификатор записи.</td>
+</tr>
+<tr>
+<td><code>flight_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>flight.id</code>; NOT NULL; UNIQUE (<code>flight_id</code>, <code>employee_id</code>)</td>
+<td>Конкретный рейс.</td>
+</tr>
+<tr>
+<td><code>employee_id</code></td>
+<td><code>bigint</code></td>
+<td>FK → <code>employee.id</code>; NOT NULL; UNIQUE (<code>flight_id</code>, <code>employee_id</code>)</td>
+<td>Назначенный работник. Пара <code>flight_id</code> и <code>employee_id</code> уникальна.</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>crew_role</code></td>
+<td>NOT NULL; допустимые значения перечисления</td>
+<td>Роль работника на рейсе.</td>
+</tr>
+<tr>
+<td><code>clearance_status</code></td>
+<td><code>clearance_status</code></td>
+<td>NOT NULL; DEFAULT pending; допустимые значения перечисления</td>
+<td>Индивидуальный допуск к рейсу. По умолчанию <code>pending</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>crew_role</code> и <code>clearance_status</code> показаны в DBML как перечисления. Для <code>crew_role</code> предусмотрены значения <code>captain</code> (командир), <code>first_officer</code> (второй пилот), <code>navigator</code> (штурман) и <code>flight_attendant</code> (бортпроводник). Для <code>clearance_status</code> предусмотрены <code>pending</code> (ожидает решения), <code>cleared</code> (допущен) и <code>denied</code> (не допущен). При реализации через Django эти множества можно хранить как текстовые поля с допустимыми значениями и ограничением БД.</p>
+<h2 id="7">7. Описание связей</h2>
+<p>Все внешние ключи обязательны. Ссылка вида «зависимая запись → основная запись» означает, что каждая зависимая запись указывает ровно на одну основную, а у основной может быть от нуля до многих зависимых записей. В таблице кратность <code>1 : 0..N</code> означает, что одной целевой записи соответствует от нуля до многих зависимых записей, а каждая зависимая запись ссылается ровно на одну целевую. Требования к минимальному составу экипажа проверяются отдельно в логике приложения.</p>
+<table>
+<thead>
+<tr>
+<th>Внешний ключ</th>
+<th>Целевая таблица</th>
+<th>Кратность от целевой к зависимой</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aircraft.airline_id</code></td>
+<td><code>airline.id</code></td>
+<td>1 : 0..N</td>
+<td>У компании может быть несколько бортов.</td>
+</tr>
+<tr>
+<td><code>aircraft.aircraft_model_id</code></td>
+<td><code>aircraft_model.id</code></td>
+<td>1 : 0..N</td>
+<td>Одну модель могут использовать несколько бортов.</td>
+</tr>
+<tr>
+<td><code>route.origin_airport_id</code></td>
+<td><code>airport.id</code></td>
+<td>1 : 0..N</td>
+<td>Аэропорт может быть отправлением для нескольких маршрутов.</td>
+</tr>
+<tr>
+<td><code>route.destination_airport_id</code></td>
+<td><code>airport.id</code></td>
+<td>1 : 0..N</td>
+<td>Аэропорт может быть назначением для нескольких маршрутов.</td>
+</tr>
+<tr>
+<td><code>flight.route_id</code></td>
+<td><code>route.id</code></td>
+<td>1 : 0..N</td>
+<td>На одном маршруте может выполняться несколько рейсов.</td>
+</tr>
+<tr>
+<td><code>flight.aircraft_id</code></td>
+<td><code>aircraft.id</code></td>
+<td>1 : 0..N</td>
+<td>Один борт может обслуживать разные рейсы.</td>
+</tr>
+<tr>
+<td><code>flight.crew_id</code></td>
+<td><code>crew.id</code></td>
+<td>1 : 0..N</td>
+<td>Один экипаж может обслуживать разные рейсы на разных бортах.</td>
+</tr>
+<tr>
+<td><code>transit_stop.flight_id</code></td>
+<td><code>flight.id</code></td>
+<td>1 : 0..N</td>
+<td>Рейс может иметь любое число транзитных посадок, включая ноль.</td>
+</tr>
+<tr>
+<td><code>transit_stop.airport_id</code></td>
+<td><code>airport.id</code></td>
+<td>1 : 0..N</td>
+<td>Один аэропорт может фигурировать в посадках разных рейсов.</td>
+</tr>
+<tr>
+<td><code>employment.employee_id</code></td>
+<td><code>employee.id</code></td>
+<td>1 : 0..N</td>
+<td>У работника может быть несколько записей о трудоустройстве.</td>
+</tr>
+<tr>
+<td><code>employment.airline_id</code></td>
+<td><code>airline.id</code></td>
+<td>1 : 0..N</td>
+<td>У компании может быть несколько работников и записей об их трудоустройстве.</td>
+</tr>
+<tr>
+<td><code>crew_membership.crew_id</code></td>
+<td><code>crew.id</code></td>
+<td>1 : 0..N</td>
+<td>Состав одного экипажа описывается несколькими записями членства.</td>
+</tr>
+<tr>
+<td><code>crew_membership.employee_id</code></td>
+<td><code>employee.id</code></td>
+<td>1 : 0..N</td>
+<td>Работник может состоять в нескольких экипажах.</td>
+</tr>
+<tr>
+<td><code>flight_crew_assignment.flight_id</code></td>
+<td><code>flight.id</code></td>
+<td>1 : 0..N</td>
+<td>По рейсу можно хранить несколько индивидуальных назначений.</td>
+</tr>
+<tr>
+<td><code>flight_crew_assignment.employee_id</code></td>
+<td><code>employee.id</code></td>
+<td>1 : 0..N</td>
+<td>Работник может быть назначен на разные рейсы.</td>
+</tr>
+</tbody>
+</table>
+<p>Связи «многие ко многим» между работниками и компаниями, экипажами или рейсами оформлены через <code>employment</code>, <code>crew_membership</code> и <code>flight_crew_assignment</code> соответственно. Каждая промежуточная таблица хранит свойства связи. Связь между маршрутами и моделями определяется по цепочке <code>route → flight → aircraft → aircraft_model</code>.</p>
+<p>Удаление записи, на которую ссылается другая таблица, блокируется. Увольнение завершает запись о трудоустройстве. Изменение текущего состава экипажа не затрагивает сохранённые назначения на рейсы.</p>
+<h2 id="8-">8. Бизнес-правила и ограничения</h2>
+<table>
+<thead>
+<tr>
+<th>Правило</th>
+<th>Где проверять</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Маршрут соединяет два разных аэропорта. Пара «вылет - назначение» уникальна. Обратная пара образует отдельный маршрут.</td>
+<td>Ограничения PostgreSQL.</td>
+</tr>
+<tr>
+<td>Число мест, скорость и расстояние положительны. Стаж и число проданных билетов неотрицательны.</td>
+<td>Ограничения PostgreSQL.</td>
+</tr>
+<tr>
+<td>Прилёт рейса позже его вылета. Вылет с транзитной остановки позже посадки. Порядковый номер остановки положительный и уникальный внутри рейса.</td>
+<td>Ограничения PostgreSQL.</td>
+</tr>
+<tr>
+<td>Каждая остановка лежит внутри интервала рейса. Посадка на следующей остановке происходит после вылета с предыдущей.</td>
+<td>Логика приложения при сохранении остановок или изменении времени рейса.</td>
+</tr>
+<tr>
+<td>Проданные билеты не превышают число мест. При изменении количества билетов, замене борта или корректировке его вместимости проверка учитывает связанные записи.</td>
+<td>Логика приложения в транзакции.</td>
+</tr>
+<tr>
+<td>Компания-владелец одна. При смене владельца признак переносится на другую компанию в одной операции.</td>
+<td>Частичный уникальный индекс PostgreSQL ограничивает число владельцев одним. Логика приложения проверяет, что владелец назначен.</td>
+</tr>
+<tr>
+<td>Дата окончания трудоустройства не раньше даты приёма. Дата окончания считается последним рабочим днём. Повторный приём создаёт отдельную запись.</td>
+<td>Ограничение PostgreSQL на даты и логика приложения для кадровых операций.</td>
+</tr>
+<tr>
+<td>Рабочий состав рейса включает одного командира, одного второго пилота, одного штурмана и минимум одного бортпроводника. Для каждого участника хранится своё решение по допуску. Допуск команды можно считать подтверждённым, когда все обязательные роли закрыты и каждый назначенный участник допущен.</td>
+<td>Логика приложения при проверке готовности экипажа.</td>
+</tr>
+<tr>
+<td>При назначении экипажа на рейс его состав переносится в индивидуальные назначения. Один работник фигурирует на рейсе один раз.</td>
+<td>Транзакция приложения и уникальная пара <code>flight_id</code> / <code>employee_id</code> в PostgreSQL.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. Покрытие запросов и отчёта</h2>
+<p>Расчёты по рейсам используют все зарегистрированные записи. Номер рейса может повторяться, поэтому при получении сведений о конкретном вылете используется <code>flight.id</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Запрос или отчёт</th>
+<th>Данные и принцип расчёта</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Самая частая модель на маршруте</td>
+<td>Отобрать рейсы по <code>flight.route_id</code>. Через борт получить модель и сгруппировать рейсы по <code>aircraft_model_id</code>.</td>
+<td>Модель с максимальным числом рейсов. При равенстве - все модели с этим результатом. Без рейсов - пустой результат.</td>
+</tr>
+<tr>
+<td>Маршруты с рейсами, заполненными ниже порога</td>
+<td>Для каждого рейса рассчитать <code>100 × tickets_sold / seat_capacity</code> с дробным делением. К результату применяется строгое сравнение с порогом от 0 до 100.</td>
+<td>Уникальные маршруты, у которых есть хотя бы один рейс ниже порога.</td>
+</tr>
+<tr>
+<td>Свободные места на конкретном рейсе</td>
+<td>По <code>flight.id</code> найти рейс и его борт. Вычислить <code>seat_capacity - tickets_sold</code>.</td>
+<td>Число свободных мест. При нуле свободных мест нет.</td>
+</tr>
+<tr>
+<td>Количество бортов в ремонте</td>
+<td>Подсчитать борта с <code>is_under_repair = true</code>.</td>
+<td>Текущее количество бортов в ремонте среди всех учтённых перевозчиков.</td>
+</tr>
+<tr>
+<td>Количество работников авиаперевозчика</td>
+<td>Выбрать записи <code>employment</code> для заданного <code>airline_id</code>, где <code>hired_on</code> не позже даты подсчёта, а <code>ended_on</code> отсутствует или не раньше неё. Подсчитать различных работников.</td>
+<td>Число работников с действующим трудоустройством на выбранную дату. По умолчанию используется текущая дата.</td>
+</tr>
+<tr>
+<td>Отчёт по парку компании-владельца</td>
+<td>Выбрать авиаперевозчика с <code>is_airport_owner = true</code>, затем его борта. Сгруппировать их по модели и отдельно подсчитать все борта компании.</td>
+<td>По каждой представленной модели - производитель, обозначение, характеристика и число бортов. По компании - общее число бортов.</td>
+</tr>
+</tbody>
+</table>
+<p>Пример проверки заполненности. На одном маршруте два рейса с вместимостью 100 мест и продажами 40 и 70 билетов. При пороге 50% маршрут встречается в результате один раз благодаря первому рейсу. Для первого рейса остаётся 60 свободных мест. При пороге ровно 40% ни один из двух рейсов не попадает под условие.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
