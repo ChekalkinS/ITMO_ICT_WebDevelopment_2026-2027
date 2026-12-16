@@ -1,0 +1,164 @@
+Project airport {
+  database_type: 'PostgreSQL'
+}
+
+Enum crew_role {
+  captain
+  first_officer
+  navigator
+  flight_attendant
+}
+
+Enum clearance_status {
+  pending
+  cleared
+  denied
+}
+
+Table airline {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  is_airport_owner boolean [not null, default: false]
+}
+
+Table aircraft_model {
+  id bigint [pk, increment]
+  manufacturer varchar(100) [not null]
+  model_name varchar(80) [not null]
+  description text [not null]
+
+  indexes {
+    (manufacturer, model_name) [unique]
+  }
+}
+
+Table aircraft {
+  id bigint [pk, increment]
+  airline_id bigint [not null]
+  aircraft_model_id bigint [not null]
+  registration_number varchar(20) [not null, unique]
+  seat_capacity integer [not null, check: `seat_capacity > 0`]
+  cruise_speed_kmh integer [not null, check: `cruise_speed_kmh > 0`]
+  is_under_repair boolean [not null, default: false]
+}
+
+Table airport {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  city varchar(120) [not null]
+  country varchar(100) [not null]
+}
+
+Table route {
+  id bigint [pk, increment]
+  origin_airport_id bigint [not null]
+  destination_airport_id bigint [not null]
+
+  indexes {
+    (origin_airport_id, destination_airport_id) [unique]
+  }
+  checks {
+    `origin_airport_id <> destination_airport_id`
+  }
+}
+
+Table flight {
+  id bigint [pk, increment]
+  route_id bigint [not null]
+  aircraft_id bigint [not null]
+  crew_id bigint [not null]
+  flight_number varchar(16) [not null]
+  distance_km numeric(9,2) [not null, check: `distance_km > 0`]
+  departure_at timestamptz [not null]
+  arrival_at timestamptz [not null]
+  tickets_sold integer [not null, default: 0, check: `tickets_sold >= 0`]
+
+  checks {
+    `arrival_at > departure_at`
+  }
+}
+
+Table transit_stop {
+  id bigint [pk, increment]
+  flight_id bigint [not null]
+  airport_id bigint [not null]
+  sequence_number integer [not null, check: `sequence_number >= 1`]
+  arrival_at timestamptz [not null]
+  departure_at timestamptz [not null]
+
+  indexes {
+    (flight_id, sequence_number) [unique]
+  }
+  checks {
+    `departure_at > arrival_at`
+  }
+}
+
+Table employee {
+  id bigint [pk, increment]
+  last_name varchar(100) [not null]
+  first_name varchar(100) [not null]
+  patronymic varchar(100)
+  birth_date date [not null]
+  education text [not null]
+  work_experience_months integer [not null, check: `work_experience_months >= 0`]
+  passport_country varchar(100) [not null]
+  passport_series varchar(32)
+  passport_number varchar(32) [not null]
+}
+
+Table employment {
+  id bigint [pk, increment]
+  employee_id bigint [not null]
+  airline_id bigint [not null]
+  hired_on date [not null]
+  ended_on date
+
+  checks {
+    `ended_on IS NULL OR ended_on >= hired_on`
+  }
+}
+
+Table crew {
+  id bigint [pk, increment]
+  name varchar(100) [not null]
+}
+
+Table crew_membership {
+  id bigint [pk, increment]
+  crew_id bigint [not null]
+  employee_id bigint [not null]
+  role crew_role [not null]
+
+  indexes {
+    (crew_id, employee_id) [unique]
+  }
+}
+
+Table flight_crew_assignment {
+  id bigint [pk, increment]
+  flight_id bigint [not null]
+  employee_id bigint [not null]
+  role crew_role [not null]
+  clearance_status clearance_status [not null, default: 'pending']
+
+  indexes {
+    (flight_id, employee_id) [unique]
+  }
+}
+
+Ref: aircraft.airline_id > airline.id [delete: restrict]
+Ref: aircraft.aircraft_model_id > aircraft_model.id [delete: restrict]
+Ref: route.origin_airport_id > airport.id [delete: restrict]
+Ref: route.destination_airport_id > airport.id [delete: restrict]
+Ref: flight.route_id > route.id [delete: restrict]
+Ref: flight.aircraft_id > aircraft.id [delete: restrict]
+Ref: flight.crew_id > crew.id [delete: restrict]
+Ref: transit_stop.flight_id > flight.id [delete: restrict]
+Ref: transit_stop.airport_id > airport.id [delete: restrict]
+Ref: employment.employee_id > employee.id [delete: restrict]
+Ref: employment.airline_id > airline.id [delete: restrict]
+Ref: crew_membership.crew_id > crew.id [delete: restrict]
+Ref: crew_membership.employee_id > employee.id [delete: restrict]
+Ref: flight_crew_assignment.flight_id > flight.id [delete: restrict]
+Ref: flight_crew_assignment.employee_id > employee.id [delete: restrict]
