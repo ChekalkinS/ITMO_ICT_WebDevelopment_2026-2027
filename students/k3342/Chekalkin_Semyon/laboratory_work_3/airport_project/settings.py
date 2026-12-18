@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -38,9 +39,19 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "rest_framework",
+    "rest_framework.authtoken",
     "djoser",
     "airport",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAdminUser",
+    ],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -77,8 +88,12 @@ WSGI_APPLICATION = 'airport_project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('AIRPORT_DB_NAME', 'airport_lr3'),
+        'USER': os.environ.get('AIRPORT_DB_USER', 'airport_app'),
+        'PASSWORD': os.environ.get('AIRPORT_DB_PASSWORD', ''),
+        'HOST': os.environ.get('AIRPORT_DB_HOST', '127.0.0.1'),
+        'PORT': os.environ.get('AIRPORT_DB_PORT', '5432'),
     }
 }
 

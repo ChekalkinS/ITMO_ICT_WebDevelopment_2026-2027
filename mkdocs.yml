@@ -11,6 +11,6 @@ nav:
   - ЛР2:
       - Отчёт: lr2/report.md
   - ЛР3:
-      - Отчёт: lr3/report.md
+      - Отчёт: lr3/report/report.md
       - Модель базы данных: lr3/database-model/index.md
   - LeetCode: leetcode/leetcode.md

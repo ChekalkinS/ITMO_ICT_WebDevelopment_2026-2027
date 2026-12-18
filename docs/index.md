@@ -3,3 +3,5 @@
 Чекалкин Семён, группа K3342.
 
 - [ЛР1. Работа с сокетами](lr1/report.md)
+- [ЛР2. Сайт для поиска и бронирования отелей](lr2/report.md)
+- [ЛР3. API аэропорта на Django REST Framework](lr3/report/report.md)
