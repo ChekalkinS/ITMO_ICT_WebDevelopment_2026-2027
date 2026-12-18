@@ -1,0 +1,1300 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../../lr2/report/">
+      
+      
+        <link rel="next" href="../../database-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Отчёт - Веб-программирование. Чекалкин Семён. K3342</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-django-django-rest-framework" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-header__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Чекалкин Семён. K3342
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Отчёт
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-nav__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Чекалкин Семён. K3342
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и результат работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Реализация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка и сохранение данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Правила предметной области
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Получение данных и расчёт отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация, вход и доступ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ресурсы аэропорта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отдельные операции и отчёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Примеры запросов и ответов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Локальный запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../database-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель базы данных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../leetcode/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и результат работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#er-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ER-диаграмма
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Реализация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка и сохранение данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Правила предметной области
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Получение данных и расчёт отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация, вход и доступ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ресурсы аэропорта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отдельные операции и отчёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Примеры запросов и ответов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Локальный запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-django-django-rest-framework">Лабораторная работа 3. Реализация серверной части приложения средствами Django и Django REST Framework</h1>
+<ul>
+<li><strong>Выполнил</strong> Чекалкин Семён, группа K3342</li>
+<li><strong>Вариант</strong> 14 «Аэропорт»</li>
+<li><strong>Технологии</strong> Python, Django ORM, Django REST Framework, PostgreSQL, Djoser</li>
+</ul>
+<h2 id="_1">Цель и результат работы</h2>
+<p>Цель работы — реализовать серверную часть информационной системы аэропорта и документировать её API. Система ведёт учёт авиакомпаний, бортов, маршрутов, рейсов и работников. Через API можно оформлять приём и увольнение, назначать экипаж на рейс, выставлять допуски и получать отчёты по рейсам, персоналу и парку самолётов.</p>
+<h2 id="_2">Структура проекта</h2>
+<p>Проект расположен в <code>students/k3342/Chekalkin_Semyon/laboratory_work_3/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>airport/models.py</code></td>
+<td>Модели Django ORM, связи и ограничения целостности.</td>
+</tr>
+<tr>
+<td><code>airport/migrations/0001_initial.py</code></td>
+<td>Начальная миграция, создающая таблицы предметной области.</td>
+</tr>
+<tr>
+<td><code>airport/serializers.py</code></td>
+<td>Валидация входных данных и формирование JSON, включая вложенные поля.</td>
+</tr>
+<tr>
+<td><code>airport/services.py</code></td>
+<td>Правила, затрагивающие несколько связанных записей.</td>
+</tr>
+<tr>
+<td><code>airport/views.py</code></td>
+<td>CRUD, аналитические запросы и управление транзакциями при записи.</td>
+</tr>
+<tr>
+<td><code>airport/urls.py</code></td>
+<td>Маршруты ресурсов и отчёта о парке.</td>
+</tr>
+<tr>
+<td><code>airport_project/settings.py</code></td>
+<td>Подключение PostgreSQL, настройки DRF и аутентификации.</td>
+</tr>
+<tr>
+<td><code>airport_project/urls.py</code></td>
+<td>Подключение API аэропорта, Djoser и панели администратора Django.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">Модель данных</h2>
+<p>Схема состоит из 12 таблиц:</p>
+<table>
+<thead>
+<tr>
+<th>Модели</th>
+<th>Что хранится</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Airline</code>, <code>AircraftModel</code>, <code>Aircraft</code></td>
+<td>Авиакомпании, характеристики моделей и отдельные борта. Борт принадлежит одной авиакомпании и относится к одной модели.</td>
+</tr>
+<tr>
+<td><code>Airport</code>, <code>Route</code></td>
+<td>Аэропорты и направленные маршруты между ними.</td>
+</tr>
+<tr>
+<td><code>Flight</code>, <code>TransitStop</code></td>
+<td>Выполнение маршрута конкретным бортом, расписание, число проданных билетов и последовательность транзитных посадок.</td>
+</tr>
+<tr>
+<td><code>Employee</code>, <code>Employment</code></td>
+<td>Данные работников и периоды их работы в авиакомпаниях.</td>
+</tr>
+<tr>
+<td><code>Crew</code>, <code>CrewMembership</code></td>
+<td>Экипажи и роли работников в их составе.</td>
+</tr>
+<tr>
+<td><code>FlightCrewAssignment</code></td>
+<td>Состав конкретного рейса с ролью каждого работника и статусом допуска.</td>
+</tr>
+</tbody>
+</table>
+<p>Связи многие-ко-многим описаны через <code>Employment</code>, <code>CrewMembership</code> и <code>FlightCrewAssignment</code>. Эти модели хранят свойства самой связи: даты работы, роль в экипаже и допуск к рейсу. Связи один-ко-многим заданы через <code>ForeignKey</code>. Например, у рейса может быть несколько транзитных посадок.</p>
+<h2 id="er-">ER-диаграмма</h2>
+<p><img alt="ER-диаграмма аэропорта (PNG)" src="../img/airport-er-diagram.png" /></p>
+<h2 id="_4">Реализация</h2>
+<h3 id="_5">Проверка и сохранение данных</h3>
+<p>В <code>models.py</code> заданы ограничения PostgreSQL, включая уникальность номера борта, положительную вместимость и корректный порядок дат и времени. Условное ограничение уникальности допускает максимум одну компанию-владельца. Внешние ключи с <code>on_delete=models.PROTECT</code> защищают используемые записи от удаления.</p>
+<p>В <code>serializers.py</code> базовый <code>AirportModelSerializer.validate()</code> применяет входные значения к копии объекта и вызывает <code>validate_constraints()</code>. При частичном обновлении проверка учитывает сохранённые значения. Например, при <code>PATCH</code> маршрута с новым аэропортом назначения он сравнивается с текущим аэропортом вылета.</p>
+<p>В <code>views.py</code> операции записи выполняются в <code>transaction.atomic()</code>. При обновлении и удалении <code>select_for_update()</code> блокирует изменяемую запись до конца транзакции. <code>write_transaction()</code> преобразует ошибки целостности и попытки удаления защищённых записей в HTTP <code>409 Conflict</code>.</p>
+<h3 id="_6">Правила предметной области</h3>
+<ul>
+<li><code>change_airport_owner()</code> переключает признак владельца в одной транзакции. Текущего владельца можно сменить через <code>set-owner</code>.</li>
+<li>Приём работника оформляется созданием <code>Employment</code>, увольнение — заполнением <code>ended_on</code>. При подсчёте персонала дата увольнения включается в период работы.</li>
+<li><code>save_flight()</code> проверяет, что продано не больше билетов, чем мест на назначенном борту. <code>save_aircraft()</code> проверяет существующие рейсы при уменьшении вместимости.</li>
+<li><code>validate_stop_schedule()</code> проверяет, что транзитные посадки идут по порядку, укладываются в интервал рейса и не пересекаются по времени.</li>
+<li>При создании рейса или смене экипажа <code>save_flight()</code> формирует назначения по составу экипажа. У каждого назначения начальный статус <code>pending</code>. Рейс получает <code>crew_ready: true</code>, когда в составе ровно один командир, один второй пилот и один штурман, есть хотя бы один бортпроводник и у всех статус <code>cleared</code>.</li>
+</ul>
+<h3 id="_7">Получение данных и расчёт отчётов</h3>
+<p><code>CrewDetailSerializer</code> возвращает состав экипажа в поле <code>members</code>, а <code>FlightDetailSerializer</code> добавляет к карточке рейса <code>transit_stops</code> и <code>crew_ready</code>. Представления загружают связанные записи через <code>prefetch_related()</code>.</p>
+<p>Фрагмент <code>employee_count()</code> из <code>airport/views.py</code> показывает, как записи о трудоустройстве превращаются в число работников. <code>distinct()</code> учитывает сотрудника один раз, даже если на выбранную дату у него несколько подходящих записей.</p>
+<pre><code class="language-python">count = airline.employments.filter(
+    Q(ended_on__isnull=True) | Q(ended_on__gte=on_date),
+    hired_on__lte=on_date,
+).values(&quot;employee_id&quot;).distinct().count()
+</code></pre>
+<p>Аналитические запросы используют Django ORM. <code>top_models()</code> считает рейсы по моделям и выбирает все модели с максимальным результатом через <code>DenseRank()</code>. <code>under_occupied()</code> использует <code>Exists</code>, чтобы вернуть каждый подходящий маршрут один раз, даже если на нём несколько рейсов с заполненностью ниже порога. Сравнение выполняется без деления. <code>OwnerFleetReportView</code> группирует борта компании-владельца по моделям и рассчитывает общий размер её парка.</p>
+<h2 id="api">API</h2>
+<h3 id="_8">Регистрация, вход и доступ</h3>
+<p>Для защищённых запросов передаётся заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. Djoser обслуживает регистрацию, работу с токеном и профиль пользователя. Предметное API проверяет <code>is_staff</code> через разрешение DRF <code>IsAdminUser</code>. Запрос к нему без действительного токена получает <code>401</code>, а запрос обычного пользователя с действительным токеном — <code>403</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Метод и путь</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/auth/users/</code></td>
+<td>Регистрация по <code>username</code> и <code>password</code>. Возвращает <code>201 Created</code>.</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/token/login/</code></td>
+<td>Принимает <code>username</code> и <code>password</code>, возвращает <code>200 OK</code> и <code>auth_token</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/auth/users/me/</code></td>
+<td>Возвращает профиль текущего пользователя.</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/token/logout/</code></td>
+<td>Удаляет текущий токен, возвращает <code>204 No Content</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9">Ресурсы аэропорта</h3>
+<p>Для каждой коллекции в таблице доступны <code>GET</code> и <code>POST</code> по указанному пути, а для записи с суффиксом <code>{id}/</code> — <code>GET</code>, <code>PUT</code>, <code>PATCH</code> и <code>DELETE</code>. Успешное создание возвращает <code>201</code>, чтение и обновление — <code>200</code>, удаление — <code>204</code>. Ошибка валидации возвращает <code>400</code>, отсутствие объекта — <code>404</code>, конфликт с текущими данными при записи или удалении — <code>409</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Коллекция</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/airlines/</code></td>
+<td>Авиакомпании.</td>
+</tr>
+<tr>
+<td><code>/api/aircraft-models/</code></td>
+<td>Справочник моделей самолётов.</td>
+</tr>
+<tr>
+<td><code>/api/aircraft/</code></td>
+<td>Отдельные борта, их вместимость, скорость и состояние ремонта.</td>
+</tr>
+<tr>
+<td><code>/api/airports/</code></td>
+<td>Справочник аэропортов.</td>
+</tr>
+<tr>
+<td><code>/api/routes/</code></td>
+<td>Направленные маршруты.</td>
+</tr>
+<tr>
+<td><code>/api/employees/</code></td>
+<td>Карточки работников.</td>
+</tr>
+<tr>
+<td><code>/api/employments/</code></td>
+<td>Периоды работы сотрудников.</td>
+</tr>
+<tr>
+<td><code>/api/crews/</code></td>
+<td>Экипажи. Карточка содержит участников и их роли.</td>
+</tr>
+<tr>
+<td><code>/api/crew-memberships/</code></td>
+<td>Участие сотрудника в экипаже.</td>
+</tr>
+<tr>
+<td><code>/api/flights/</code></td>
+<td>Рейсы. Карточка содержит транзитные посадки и признак готовности экипажа.</td>
+</tr>
+<tr>
+<td><code>/api/transit-stops/</code></td>
+<td>Транзитные посадки и их порядок.</td>
+</tr>
+</tbody>
+</table>
+<p>Назначения членов экипажа создаются при сохранении рейса. Для них доступны <code>GET /api/flight-crew-assignments/</code>, <code>GET /api/flight-crew-assignments/{id}/</code> и <code>PATCH /api/flight-crew-assignments/{id}/</code>. Через <code>PATCH</code> можно изменить <code>clearance_status</code> на <code>pending</code>, <code>cleared</code> или <code>denied</code>.</p>
+<h3 id="_10">Отдельные операции и отчёты</h3>
+<table>
+<thead>
+<tr>
+<th>Метод и путь</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/airlines/{id}/set-owner/</code></td>
+<td>Назначает выбранную авиакомпанию владельцем аэропорта и возвращает её карточку.</td>
+</tr>
+<tr>
+<td><code>GET /api/airlines/{id}/employee-count/?date=2026-12-18</code></td>
+<td>Число уникальных работников авиакомпании на указанную дату. По умолчанию используется текущая дата.</td>
+</tr>
+<tr>
+<td><code>GET /api/aircraft/repair-count/</code></td>
+<td>Число бортов в ремонте по всем авиакомпаниям.</td>
+</tr>
+<tr>
+<td><code>GET /api/routes/{id}/top-models/</code></td>
+<td>Модели, выполнившие максимальное число рейсов на маршруте. При равенстве выдаются все лидеры. Если рейсов нет, возвращается пустой массив.</td>
+</tr>
+<tr>
+<td><code>GET /api/routes/under-occupied/?threshold=75</code></td>
+<td>Маршруты, на которых хотя бы один рейс заполнен строго ниже заданного процента. Порог обязателен и должен быть от 0 до 100 включительно, с точностью до шести знаков после запятой.</td>
+</tr>
+<tr>
+<td><code>GET /api/flights/{id}/free-seats/</code></td>
+<td>Вместимость борта, число проданных билетов, число свободных мест и признак их наличия.</td>
+</tr>
+<tr>
+<td><code>GET /api/reports/owner-fleet/</code></td>
+<td>Парк компании-владельца: число бортов по моделям, характеристики моделей и общее число бортов. Если владелец не назначен, возвращается <code>404</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">Примеры запросов и ответов</h3>
+<p>Примеры используют условные идентификаторы. При запуске подставляются идентификаторы записей из базы.</p>
+<pre><code class="language-http">POST /api/aircraft/
+Authorization: Token &lt;auth_token&gt;
+Content-Type: application/json
+
+{
+  &quot;airline&quot;: 1,
+  &quot;aircraft_model&quot;: 2,
+  &quot;registration_number&quot;: &quot;DEMO-001&quot;,
+  &quot;seat_capacity&quot;: 100,
+  &quot;cruise_speed_kmh&quot;: 840,
+  &quot;is_under_repair&quot;: false
+}
+</code></pre>
+<p>При существующих авиакомпании и модели сервер возвращает <code>201 Created</code> и поля созданного борта с присвоенным <code>id</code>. Попытка установить <code>seat_capacity</code> в <code>0</code> через <code>PATCH /api/aircraft/{id}/</code> возвращает <code>400 Bad Request</code>.</p>
+<pre><code class="language-http">GET /api/flights/5/free-seats/
+Authorization: Token &lt;auth_token&gt;
+</code></pre>
+<p>Пример ответа <code>200 OK</code> для рейса с 72 проданными билетами и вместимостью 100 мест.</p>
+<pre><code class="language-json">{
+  &quot;flight_id&quot;: 5,
+  &quot;seat_capacity&quot;: 100,
+  &quot;tickets_sold&quot;: 72,
+  &quot;free_seats&quot;: 28,
+  &quot;has_free_seats&quot;: true
+}
+</code></pre>
+<h2 id="_12">Локальный запуск</h2>
+<p>Создать базу <code>airport_lr3</code> в PostgreSQL и назначить её владельцем роль <code>airport_app</code>. По умолчанию Django подключается к <code>127.0.0.1:5432</code>. Для других параметров можно задать <code>AIRPORT_DB_NAME</code>, <code>AIRPORT_DB_USER</code>, <code>AIRPORT_DB_HOST</code> и <code>AIRPORT_DB_PORT</code>. Пароль передаётся через <code>AIRPORT_DB_PASSWORD</code>.</p>
+<p>Команды выполняются из папки <code>laboratory_work_3</code> при активированном виртуальном окружении.</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+$env:AIRPORT_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Пароль PostgreSQL' -AsSecureString)).Password
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+</code></pre>
+<p>Для запросов к API аэропорта нужно получить токен созданного администратора через <code>POST /api/auth/token/login/</code>.</p>
+<h2 id="_13">Проверка работы</h2>
+<p>В ходе работы выполнены проверки схемы БД и целостности связей, регистрации и выдачи токена, операций CRUD, правил продажи билетов, расписания и допуска экипажа. Для аналитики проверены равные результаты моделей, строгое сравнение заполненности с порогом, полный рейс, дата увольнения и подсчёт парка владельца. Проверки создают временные записи и откатывают изменения после выполнения.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
