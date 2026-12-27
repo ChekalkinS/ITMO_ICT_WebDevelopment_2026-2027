@@ -1,0 +1,1629 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr3/database-model/">
+      
+      
+        <link rel="next" href="../report/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Список интерфейсов - Веб-программирование. Чекалкин Семён. K3342</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no-4" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-header__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Чекалкин Семён. K3342
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Список интерфейсов
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Чекалкин Семён. K3342" class="md-nav__button md-logo" aria-label="Веб-программирование. Чекалкин Семён. K3342" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Чекалкин Семён. K3342
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr3/report/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr3/database-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модель базы данных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список интерфейсов
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список интерфейсов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение приложения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Пользователи и доступ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Навигация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Интерфейсы учётной записи
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Интерфейсы учётной записи">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Вход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Регистрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Учётная запись
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Интерфейсы администратора
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Интерфейсы администратора">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Главная страница
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Рейсы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Транзитные посадки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Состав и допуски на рейсе
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Маршруты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Аэропорты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Авиакомпании
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Самолёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. Модели самолётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10. Работники и трудоустройство
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#511" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11. Экипажи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#512" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12. Аналитика и отчёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Основные сценарии
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Основные сценарии">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Подготовка и создание рейса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Учёт работников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Анализ работы аэропорта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Общие правила взаимодействия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Соответствие серверному API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../leetcode/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Назначение приложения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Пользователи и доступ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Навигация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Интерфейсы учётной записи
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Интерфейсы учётной записи">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Вход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Регистрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Учётная запись
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Интерфейсы администратора
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Интерфейсы администратора">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Главная страница
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Рейсы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Транзитные посадки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Состав и допуски на рейсе
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Маршруты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Аэропорты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Авиакомпании
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Самолёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. Модели самолётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10. Работники и трудоустройство
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#511" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11. Экипажи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#512" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12. Аналитика и отчёты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Основные сценарии
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Основные сценарии">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Подготовка и создание рейса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Учёт работников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Анализ работы аэропорта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Общие правила взаимодействия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Соответствие серверному API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no-4">Лабораторная работа № 4. Список интерфейсов для согласования</h1>
+<p><strong>Вариант 14 - «Аэропорт»</strong><br />
+<strong>Основа:</strong> модель данных и серверное приложение лабораторной работы № 3.</p>
+<h2 id="1">1. Назначение приложения</h2>
+<p>Информационная система предназначена для ведения данных об авиакомпаниях, самолётах, аэропортах, маршрутах, рейсах, работниках и экипажах. Пользователь с правами администратора сможет планировать рейсы, назначать экипаж, управлять допусками и получать аналитические сведения.</p>
+<p>В рамках системы количество проданных билетов хранится как число. Продажа и бронирование билетов, ведение пассажиров, платежи и публичное пассажирское табло не предусмотрены.</p>
+<h2 id="2">2. Пользователи и доступ</h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Доступные возможности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Неавторизованный пользователь</td>
+<td>Регистрация и вход.</td>
+</tr>
+<tr>
+<td>Авторизованный пользователь без прав администратора</td>
+<td>Работа со своей учётной записью и выход. При попытке открыть данные аэропорта выводится сообщение о недостаточности прав.</td>
+</tr>
+<tr>
+<td>Авторизованный администратор</td>
+<td>Работа со своей учётной записью и всеми описанными ниже разделами аэропорта.</td>
+</tr>
+</tbody>
+</table>
+<p>Существующий API аэропорта использует разрешение <code>IsAdminUser</code>: доступ предоставляется активному пользователю с признаком <code>is_staff</code>. Регистрация не выдаёт этот признак. Права назначаются отдельно администратором через Django Admin; выдача прав через разрабатываемый клиент не предусмотрена. Авторизация выполняется с помощью токена DRF.</p>
+<p>Учётная запись приложения и работник аэропорта реализованы как разные сущности: регистрация не создаёт запись работника и не связывает её с пользователем.</p>
+<h2 id="3">3. Навигация</h2>
+<p>После входа администратору доступны разделы: «Рейсы», «Маршруты», «Аэропорты», «Авиакомпании», «Самолёты», «Модели самолётов», «Работники», «Экипажи» и «Аналитика». Также доступны главная страница, учётная запись и выход.</p>
+<p>Транзитные посадки и назначения работников на рейс размещаются в карточке рейса. Трудоустройства размещаются в карточке работника, а членство - в карточке экипажа. Список, карточка и форма могут быть реализованы как отдельные страницы, вкладки или диалоговые окна: их конкретное расположение не меняет описанных возможностей.</p>
+<h2 id="4">4. Интерфейсы учётной записи</h2>
+<h3 id="41">4.1. Вход</h3>
+<p><strong>Доступ:</strong> без авторизации.</p>
+<ul>
+<li>Поля: имя пользователя и пароль.</li>
+<li>Действия: вход и переход к регистрации.</li>
+<li>Результат: при успешной проверке сохраняется токен и открывается доступный пользователю раздел; при ошибке показывается сообщение.</li>
+</ul>
+<h3 id="42">4.2. Регистрация</h3>
+<p><strong>Доступ:</strong> без авторизации.</p>
+<ul>
+<li>Поля: имя пользователя, пароль и подтверждение пароля.</li>
+<li>Действия: регистрация и переход ко входу.</li>
+<li>Результат: после успешного создания учётной записи предлагается войти; пользователю сообщается, что для доступа к данным аэропорта требуются права администратора.</li>
+<li>При несовпадении паролей, занятом имени или ошибке проверки пароля показывается соответствующее сообщение. Подтверждение пароля проверяется на клиенте.</li>
+</ul>
+<h3 id="43">4.3. Учётная запись</h3>
+<p><strong>Доступ:</strong> авторизованный пользователь.</p>
+<ul>
+<li>Просмотр своего имени пользователя.</li>
+<li>Изменение имени пользователя с подтверждением текущим паролем.</li>
+<li>Смена пароля: текущий пароль, новый пароль и его подтверждение.</li>
+<li>Выход из системы и удаление сохранённого клиентом токена; об успешном изменении или ошибке сообщается пользователю.</li>
+</ul>
+<h2 id="5">5. Интерфейсы администратора</h2>
+<h3 id="51">5.1. Главная страница</h3>
+<p><strong>Назначение:</strong> переход к основным рабочим разделам. Страница содержит навигацию, краткое описание разделов, имя пользователя и переход к учётной записи. Дополнительные графики и показатели на главной странице не планируются.</p>
+<h3 id="52">5.2. Рейсы</h3>
+<p><strong>Список:</strong> номер рейса, маршрут, дата и время вылета и прибытия, борт, экипаж, число проданных билетов. Доступны создание рейса и переход к карточке.</p>
+<p><strong>Форма создания и изменения:</strong> маршрут, самолёт и экипаж выбираются из существующих записей; вводятся номер рейса, расстояние в километрах, дата и время вылета и прибытия, число проданных билетов. Доступны сохранение и отмена.</p>
+<p><strong>Карточка:</strong> все поля рейса, транзитные посадки, назначения работников и их допуски, признак готовности экипажа и сведения о свободных местах. Доступны изменение и попытка удаления с подтверждением.</p>
+<p>Прибытие должно быть позже вылета, расстояние - положительным, число билетов - неотрицательным и не больше вместимости борта. При изменении времени проверяется согласованность уже добавленных посадок. Ошибки сервера отображаются пользователю.</p>
+<p>Удаление может быть отклонено из-за связанных посадок или назначений. В текущем API назначения нельзя удалять напрямую; поэтому возможность удаления рейса с назначениями ограничена и зависит от серверной логики. При необходимости этот вопрос уточняется перед реализацией; интерфейс не обещает принудительного удаления.</p>
+<h3 id="53">5.3. Транзитные посадки</h3>
+<p><strong>Расположение:</strong> карточка рейса.</p>
+<ul>
+<li>Отображаются аэропорт, порядковый номер, время прибытия и вылета каждой посадки в порядке следования.</li>
+<li>Доступны добавление, изменение и удаление посадки. Для добавления и изменения выбирается аэропорт и вводятся номер и времена.</li>
+<li>Номер начинается с 1 и уникален в пределах рейса. Время посадки и вылета должно находиться внутри интервала рейса и соответствовать порядку следования остановок.</li>
+<li>Если посадок нет, выводится сообщение «Транзитных посадок нет».</li>
+</ul>
+<h3 id="54">5.4. Состав и допуски на рейсе</h3>
+<p><strong>Расположение:</strong> карточка рейса.</p>
+<ul>
+<li>Отображаются работники, назначенные на рейс, их роли и статусы допуска: «Ожидает решения», «Допущен», «Не допущен».</li>
+<li>Доступно изменение статуса допуска назначенного работника. Добавление и удаление отдельных назначений вручную не предусмотрены API.</li>
+<li>Отображается рассчитанный сервером признак готовности экипажа: необходимы один командир, один второй пилот, один штурман, не менее одного бортпроводника и допуск всех назначенных работников.</li>
+</ul>
+<p>При создании рейса сервер копирует текущий состав и роли выбранного экипажа в назначения на рейс. При смене экипажа назначения формируются заново, а их допуски возвращаются к начальному состоянию. Изменение состава экипажа само по себе не изменяет ранее созданные назначения на рейсы.</p>
+<h3 id="55">5.5. Маршруты</h3>
+<ul>
+<li>Список и карточка отображают аэропорты отправления и назначения.</li>
+<li>Доступны создание, изменение и удаление маршрута; аэропорты выбираются из справочника.</li>
+<li>Аэропорты отправления и назначения должны различаться; одинаковое направление нельзя создать повторно. Обратное направление является отдельным маршрутом.</li>
+<li>В карточке показываются модели самолётов с наибольшим числом рейсов на маршруте и число рейсов для каждой модели. При равенстве выводятся все лидеры; при отсутствии рейсов - сообщение об отсутствии данных.</li>
+</ul>
+<h3 id="56">5.6. Аэропорты</h3>
+<p>Список и карточка содержат название, город и страну. Доступны просмотр, создание, изменение и удаление аэропорта. Удаление используемой записи может быть отклонено сервером.</p>
+<h3 id="57">5.7. Авиакомпании</h3>
+<ul>
+<li>Список и карточка содержат название и признак владельца аэропорта.</li>
+<li>Доступны просмотр, создание, изменение и удаление авиакомпании.</li>
+<li>Отдельное действие позволяет назначить выбранную авиакомпанию владельцем аэропорта. Одновременно владельцем может быть не более одной компании; если владелец ещё не назначен, это отображается пользователю.</li>
+<li>Перед удалением текущего владельца или снятием этого признака необходимо передать владение другой компании.</li>
+<li>В карточке отображаются связанные работники на основе записей о трудоустройстве. Для выбранной даты доступен расчёт количества работников.</li>
+</ul>
+<h3 id="58">5.8. Самолёты</h3>
+<ul>
+<li>Список и карточка содержат бортовой номер, авиакомпанию, модель, вместимость, крейсерскую скорость в км/ч и текущий признак ремонта.</li>
+<li>Доступны создание, просмотр, изменение и удаление борта. Авиакомпания и модель выбираются из справочников.</li>
+<li>Бортовой номер уникален; вместимость и скорость должны быть положительными. При уменьшении вместимости сервер проверяет число билетов на связанных рейсах.</li>
+<li>Признак ремонта отражает текущее состояние, история ремонтов в системе не ведётся.</li>
+</ul>
+<h3 id="59">5.9. Модели самолётов</h3>
+<p>Список и карточка содержат производителя, обозначение модели и её текстовое описание. Доступны просмотр, создание, изменение и удаление. Сочетание производителя и обозначения модели должно быть уникальным.</p>
+<h3 id="510">5.10. Работники и трудоустройство</h3>
+<p><strong>Работник:</strong> фамилия, имя, отчество при наличии, дата рождения, образование, общий стаж в месяцах, страна выдачи паспорта, серия при наличии и номер паспорта. Доступны просмотр, создание, изменение и удаление работника. Стаж не может быть отрицательным.</p>
+<p><strong>Трудоустройство в карточке работника:</strong> список записей с авиакомпанией, датой приёма и датой окончания; добавление, изменение и удаление записи. При добавлении выбирается авиакомпания. Дата окончания может отсутствовать и не может предшествовать дате приёма. История работника показывается по его записям о трудоустройстве.</p>
+<h3 id="511">5.11. Экипажи</h3>
+<ul>
+<li>Список содержит названия экипажей; карточка - название и текущий состав с ролями работников.</li>
+<li>Доступны создание, просмотр, изменение названия и удаление экипажа.</li>
+<li>В карточке доступны добавление работника, изменение его роли и удаление из текущего состава. Роли: командир, второй пилот, штурман и бортпроводник.</li>
+<li>Один и тот же работник не может быть добавлен в один экипаж повторно. Членство в экипаже и назначение на конкретный рейс отображаются отдельно.</li>
+</ul>
+<h3 id="512">5.12. Аналитика и отчёты</h3>
+<p>Раздел содержит отдельные формы выбора параметров и области результатов. Данные также могут отображаться в соответствующих карточках.</p>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Параметры</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Самые востребованные модели на маршруте</td>
+<td>Маршрут</td>
+<td>Все модели-лидеры и число выполнений рейсов каждой модели по этому маршруту. Учитываются зарегистрированные рейсы, а не только уже выполненные.</td>
+</tr>
+<tr>
+<td>Маршруты с низкой заполняемостью</td>
+<td>Порог от 0 до 100 %</td>
+<td>Маршруты, на которых существует хотя бы один рейс с отношением проданных билетов к текущей вместимости борта строго ниже порога.</td>
+</tr>
+<tr>
+<td>Свободные места</td>
+<td>Рейс</td>
+<td>Вместимость, проданные билеты, разность и признак наличия свободных мест.</td>
+</tr>
+<tr>
+<td>Самолёты в ремонте</td>
+<td>Не требуются</td>
+<td>Количество бортов, которые сейчас отмечены как находящиеся в ремонте.</td>
+</tr>
+<tr>
+<td>Численность работников</td>
+<td>Авиакомпания и дата</td>
+<td>Число различных работников с трудоустройством, действующим на выбранную дату; даты начала и окончания включаются.</td>
+</tr>
+<tr>
+<td>Парк владельца аэропорта</td>
+<td>Не требуются</td>
+<td>Название владельца, модели самолётов, число бортов каждой модели и общее количество. Если владелец не назначен, выводится сообщение сервера.</td>
+</tr>
+</tbody>
+</table>
+<p>Для запросов, не вернувших записей, отображается понятное сообщение. Результат не подменяется вымышленными данными.</p>
+<h2 id="6">6. Основные сценарии</h2>
+<h3 id="61">6.1. Подготовка и создание рейса</h3>
+<ol>
+<li>Администратор создаёт недостающие авиакомпанию, модель и борт, аэропорты и маршрут.</li>
+<li>Создаёт работников и экипаж, добавляет работников в экипаж и задаёт их роли.</li>
+<li>Создаёт рейс, выбирает маршрут, борт и экипаж, указывает расписание и количество билетов.</li>
+<li>При необходимости добавляет транзитные посадки в карточке рейса.</li>
+<li>Проверяет и изменяет допуски назначенных работников, затем просматривает готовность экипажа и свободные места.</li>
+</ol>
+<h3 id="62">6.2. Учёт работников</h3>
+<ol>
+<li>Администратор создаёт карточку работника.</li>
+<li>Добавляет сведения о трудоустройстве в авиакомпании.</li>
+<li>При необходимости добавляет работника в экипаж и задаёт роль.</li>
+<li>Просматривает историю трудоустройств и численность работников компании на выбранную дату.</li>
+</ol>
+<h3 id="63">6.3. Анализ работы аэропорта</h3>
+<ol>
+<li>Администратор открывает раздел аналитики.</li>
+<li>Выбирает задачу и необходимые параметры.</li>
+<li>Отправляет запрос и получает результат или сообщение об отсутствии данных.</li>
+</ol>
+<h2 id="7">7. Общие правила взаимодействия</h2>
+<ul>
+<li>Связанные сущности выбираются по понятным названиям; вводить их числовые идентификаторы вручную не требуется.</li>
+<li>Для операций отображаются состояния загрузки, успеха, пустого результата и ошибки. Серверные ошибки полей и общие ошибки выводятся пользователю.</li>
+<li>Перед удалением запрашивается подтверждение. После успешного изменения данные обновляются; при отказе сервера причина показывается пользователю.</li>
+<li>При отсутствии авторизации открывается вход; при недостаточности прав отображается сообщение о доступе. Проверка прав выполняется сервером.</li>
+<li>Даты и время отображаются с явным обозначением UTC; ввод и передача должны сохранять соответствие этому часовому поясу.</li>
+<li>Отдельные функции поиска, фильтрации и сортировки обычных списков в согласуемый объём не входят.</li>
+</ul>
+<h2 id="8-api">8. Соответствие серверному API</h2>
+<p>Все пути указаны относительно <code>/api/</code>. В таблице приведены существующие маршруты ЛР 3; клиент ещё предстоит реализовать. При необходимости представления понятных названий связанные записи загружаются отдельно.</p>
+<table>
+<thead>
+<tr>
+<th>Интерфейс</th>
+<th>Маршруты API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Учётная запись</td>
+<td><code>auth/users/</code>, <code>auth/users/me/</code>, <code>auth/users/set_username/</code>, <code>auth/users/set_password/</code>, <code>auth/token/login/</code>, <code>auth/token/logout/</code></td>
+</tr>
+<tr>
+<td>Авиакомпании</td>
+<td><code>airlines/</code>, <code>airlines/{id}/</code>, <code>airlines/{id}/set-owner/</code>, <code>airlines/{id}/employee-count/</code></td>
+</tr>
+<tr>
+<td>Модели и борта</td>
+<td><code>aircraft-models/</code>, <code>aircraft-models/{id}/</code>, <code>aircraft/</code>, <code>aircraft/{id}/</code>, <code>aircraft/repair-count/</code></td>
+</tr>
+<tr>
+<td>Аэропорты и маршруты</td>
+<td><code>airports/</code>, <code>airports/{id}/</code>, <code>routes/</code>, <code>routes/{id}/</code>, <code>routes/{id}/top-models/</code>, <code>routes/under-occupied/</code></td>
+</tr>
+<tr>
+<td>Работники и трудоустройство</td>
+<td><code>employees/</code>, <code>employees/{id}/</code>, <code>employments/</code>, <code>employments/{id}/</code></td>
+</tr>
+<tr>
+<td>Экипажи и состав</td>
+<td><code>crews/</code>, <code>crews/{id}/</code>, <code>crew-memberships/</code>, <code>crew-memberships/{id}/</code></td>
+</tr>
+<tr>
+<td>Рейсы и посадки</td>
+<td><code>flights/</code>, <code>flights/{id}/</code>, <code>flights/{id}/free-seats/</code>, <code>transit-stops/</code>, <code>transit-stops/{id}/</code></td>
+</tr>
+<tr>
+<td>Допуски</td>
+<td><code>flight-crew-assignments/</code>, <code>flight-crew-assignments/{id}/</code>: чтение и частичное изменение статуса допуска.</td>
+</tr>
+<tr>
+<td>Парк владельца</td>
+<td><code>reports/owner-fleet/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Данные конкретного рейса содержат посадки и признак готовности экипажа; список назначений работников необходимо получать отдельным запросом и сопоставлять с рейсом. API списков трудоустройств и назначений в текущей реализации не предоставляет специального фильтра по связанному объекту: для этих экранов потребуется обработка полученных записей на клиенте либо отдельная серверная доработка.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

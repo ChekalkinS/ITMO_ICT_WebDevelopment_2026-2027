@@ -722,6 +722,116 @@
   
   
   
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lr4/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список интерфейсов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lr4/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../leetcode/leetcode/" class="md-nav__link">
         
@@ -1077,6 +1187,7 @@
 </code></pre>
 <p>Аналитические запросы используют Django ORM. <code>top_models()</code> считает рейсы по моделям и выбирает все модели с максимальным результатом через <code>DenseRank()</code>. <code>under_occupied()</code> использует <code>Exists</code>, чтобы вернуть каждый подходящий маршрут один раз, даже если на нём несколько рейсов с заполненностью ниже порога. Сравнение выполняется без деления. <code>OwnerFleetReportView</code> группирует борта компании-владельца по моделям и рассчитывает общий размер её парка.</p>
 <h2 id="api">API</h2>
+<p>Интерактивная документация Swagger UI доступна по адресу <code>http://127.0.0.1:8000/api/docs/</code>. Для защищённых запросов после получения токена через <code>POST /api/auth/token/login/</code> нужно нажать <strong>Authorize</strong> и ввести <code>Token &lt;токен&gt;</code>. Схема OpenAPI доступна по адресу <code>/api/schema/</code>.</p>
 <h3 id="_8">Регистрация, вход и доступ</h3>
 <p>Для защищённых запросов передаётся заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. Djoser обслуживает регистрацию, работу с токеном и профиль пользователя. Предметное API проверяет <code>is_staff</code> через разрешение DRF <code>IsAdminUser</code>. Запрос к нему без действительного токена получает <code>401</code>, а запрос обычного пользователя с действительным токеном — <code>403</code>.</p>
 <table>
