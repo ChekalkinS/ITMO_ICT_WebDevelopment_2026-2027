@@ -1,0 +1,2 @@
+-r ../laboratory_work_3/requirements.txt
+django-cors-headers
