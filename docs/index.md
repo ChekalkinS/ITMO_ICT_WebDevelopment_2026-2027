@@ -5,3 +5,4 @@
 - [ЛР1. Работа с сокетами](lr1/report.md)
 - [ЛР2. Сайт для поиска и бронирования отелей](lr2/report.md)
 - [ЛР3. API аэропорта на Django REST Framework](lr3/report/report.md)
+- [ЛР4. Клиентская часть информационной системы аэропорта на Vue.js](lr4/report/index.md)
